@@ -16,15 +16,18 @@ if _environ and ENV_FILE.exists():
     _environ.Env.read_env(str(ENV_FILE))
 
 # Helpers
+
 def _env_str(key: str, default: str | None = None) -> str | None:
     val = os.getenv(key)
     return val if val is not None else default
+
 
 def _env_bool(key: str, default: bool = False) -> bool:
     val = os.getenv(key)
     if val is None:
         return default
     return val.strip().lower() in {"1", "true", "yes", "on"}
+
 
 def _env_list(key: str, default: list[str] | None = None) -> list[str]:
     val = os.getenv(key)
